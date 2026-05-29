@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENDI STORE TOP UP</title>
+    <style>
+        body { background-color: #051220; color: #fff; font-family: sans-serif; margin: 0; padding: 15px; }
+        .header-top { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+        .logo-top { width: 45px; border-radius: 50%; }
+        .banner { width: 100%; border-radius: 12px; margin-bottom: 20px; }
+        .section-title { font-size: 16px; margin: 15px 0 10px; font-weight: bold; color: #00a8ff; }
+        .scroll-container { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-height: 400px; overflow-y: auto; padding-right: 5px; }
+        .card-harga { background: #112240; padding: 12px; border-radius: 8px; border: 2px solid #1f3a5f; cursor: pointer; }
+        .card-harga.active { border-color: #00a8ff; background: #1a3a6a; }
+        .card-harga h5 { margin: 0; font-size: 14px; }
+        .card-harga p { margin: 3px 0 0; font-size: 12px; color: #00a8ff; font-weight: bold; }
+        .box-input { background: #112240; padding: 15px; border-radius: 8px; border: 1px solid #1f3a5f; margin-top: 10px; }
+        input { width: 100%; padding: 12px; border-radius: 8px; border: none; background: #0a192f; color: white; box-sizing: border-box; }
+        .qris-box { background: #112240; padding: 15px; border-radius: 8px; border: 1px solid #1f3a5f; text-align: center; }
+        .btn-pesan { width: 100%; padding: 15px; background: #00a8ff; color: white; border: none; border-radius: 8px; margin-top: 20px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="header-top">
+        <img src="https://files.catbox.moe/lsxvlz.png" class="logo-top">
+        <h2>SENDI STORE TOP UP</h2>
+    </div>
+    <img src="https://files.catbox.moe/njiqpz.jpg" class="banner">
+    <form action="/bayar" method="POST">
+        <div class="section-title">Pilih Nominal (Free Fire)</div>
+        <div class="scroll-container">
+            <div class="card-harga" onclick="selectNominal(this, '5 Diamonds')"><h5>5 Diamonds</h5><p>Rp 1.500</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '12 Diamonds')"><h5>12 Diamonds</h5><p>Rp 5.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '20 Diamonds')"><h5>20 Diamonds</h5><p>Rp 7.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '40 Diamonds')"><h5>30 Diamonds</h5><p>Rp 10.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '70 Diamonds')"><h5>80 Diamonds</h5><p>Rp 20.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '120 Diamonds')"><h5>100 Diamonds</h5><p>Rp 25.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '140 Diamonds')"><h5>140 Diamonds</h5><p>Rp 35.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '145 Diamonds')"><h5>145 Diamonds</h5><p>Rp 37.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '150 Diamonds')"><h5>150 Diamonds</h5><p>Rp 43.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '160 Diamonds')"><h5>160 Diamonds</h5><p>Rp 45.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '170 Diamonds')"><h5>300 Diamonds</h5><p>Rp 70.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '190 Diamonds')"><h5>190 Diamonds</h5><p>Rp STOK 0</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '210 Diamonds')"><h5>210 Diamonds</h5><p>Rp STOK 0</p></div>
+            <div class="card-harga" onclick="selectNominal(this, 'Member Mingguan')"><h5>Member Mingguan</h5><p>Rp 40.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '280 Diamonds')"><h5>280 Diamonds</h5><p>Rp STOK 0</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '300 Diamonds')"><h5>300 Diamonds</h5><p>Rp 43.110</p></div>
+            <div class="card-harga" onclick="selectNominal(this, 'BP Card')"><h5>BP Card</h5><p>Rp 55.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '355 Diamonds')"><h5>355 Diamonds</h5><p>Rp 75.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '360 Diamonds')"><h5>360 Diamonds</h5><p>Rp 77.000</p></div>
+            <div class="card-harga" onclick="selectNominal(this, '360 Diamonds')"><h5>700 Diamonds</h5><p>Rp 150.000</p></div>
+            </div>
+        <input type="hidden" name="nominal" id="selected-nominal" required>
+        <div class="section-title">Data Akun</div>
+        <div class="box-input"><input type="text" name="id" placeholder="Masukan ID Game" required></div>
+        <div class="section-title">Pembayaran</div>
+        <div class="qris-box">
+            <p>QRIS (All Payment)</p>
+            <img src="https://files.catbox.moe/yozeik.jpg" width="150">
+        </div>
+        <button type="submit" class="btn-pesan">Pesan Sekarang</button>
+    </form>
+    <script>
+        function selectNominal(el, val) {
+            document.querySelectorAll('.card-harga').forEach(e => e.classList.remove('active'));
+            el.classList.add('active');
+            document.getElementById('selected-nominal').value = val;
+        }
+    </script>
+</body>
+</html>
